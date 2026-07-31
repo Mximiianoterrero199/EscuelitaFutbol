@@ -1,0 +1,11 @@
+.env
+/vendor/
+/uploads/
+/uploads/*
+/uploads/jugadores/
+/uploads/tutores/
+/uploads/logo/
+/uploads/zip_export/
+/backups/
+*.log
+*.sql

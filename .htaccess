@@ -1,0 +1,73 @@
+# ============================================================
+#  EFI — Sistema de Gestión de Escuelita de Fútbol
+#  .htaccess principal
+# ============================================================
+
+# ── 1. Bloquear archivos sensibles ──────────────────────────
+<FilesMatch "^(\.env.*|.*\.sql|.*\.log|composer\.(json|lock))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ── 2. URLs limpias (sin extensión .php) ────────────────────
+#  Permite acceder a cualquier archivo PHP sin escribir ".php"
+#  Ejemplo: /pagos/historial  →  /pagos/historial.php
+#           /dashboard         →  /dashboard.php
+#           /login             →  /login.php
+# ────────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Redirigir peticiones GET directas de archivos .php a la URL limpia sin .php
+    #    (Evita contenido duplicado y mejora SEO. Funciona en cualquier nivel de subdirectorio).
+    RewriteCond %{REQUEST_METHOD} !POST
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^\ ]+)\.php [NC]
+    RewriteCond %{REQUEST_URI} ^(.*)\.php$
+    RewriteRule ^(.*)\.php$ %1 [R=301,L]
+
+    # 2. No reescribir si el archivo o directorio ya existe físicamente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # 3. Si existe el archivo con extensión .php correspondiente, cargarlo internamente
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L,QSA]
+</IfModule>
+
+# ── 3. Deshabilitar listado de directorios ───────────────────
+Options -Indexes
+
+# ── 4. Charset y rendimiento ─────────────────────────────────
+AddDefaultCharset UTF-8
+
+# Cache de assets estáticos (1 semana para CSS/JS/imágenes)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css              "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/png             "access plus 1 month"
+    ExpiresByType image/jpg             "access plus 1 month"
+    ExpiresByType image/jpeg            "access plus 1 month"
+    ExpiresByType image/webp            "access plus 1 month"
+    ExpiresByType image/svg+xml         "access plus 1 month"
+    ExpiresByType application/manifest+json "access plus 1 hour"
+</IfModule>
+
+# ── 5. Tipos MIME para PWA ────────────────────────────────────
+<IfModule mod_mime.c>
+    AddType application/manifest+json  .webmanifest
+    AddType application/manifest+json  .json
+    AddType text/javascript            .js
+</IfModule>
+
+# ── 6. Cabeceras para Service Worker ─────────────────────────
+<Files "sw.js">
+    Header set Service-Worker-Allowed "/"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+</Files>
+

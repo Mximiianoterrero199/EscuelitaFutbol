@@ -1,0 +1,225 @@
+/* =====================================================================
+   ESTILOS DEL COMPROBANTE DE PAGO — Réplica del diseño de referencia
+   =====================================================================
+   Diseño tipo recibo (sello circular superpuesto, importe destacado,
+   filas de datos con línea divisoria). Compatible con Dompdf (sin
+   flexbox/grid para que el PDF sea idéntico a la vista en pantalla).
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ── Wrapper general ──────────────────────────────────────── */
+.cbte-wrap {
+    max-width: 460px;
+    margin: 0 auto;
+    font-family: 'Inter', 'Helvetica', Arial, sans-serif;
+    color: #1a2733;
+}
+
+/* ── Tarjeta principal ────────────────────────────────────── */
+.cbte-card {
+    background: #ffffff;
+    border: 1px solid #dde4ef;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 32px rgba(13,71,161,.10);
+}
+
+/* ── Banda superior de color ──────────────────────────────── */
+.cbte-top-band {
+    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 55%, #1e88e5 100%);
+    background-color: #0d47a1;
+    padding: 26px 24px 40px;
+    color: #fff;
+    text-align: center;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.cbte-logo {
+    max-height: 46px;
+    max-width: 160px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+.cbte-club-nombre {
+    font-size: 19px; font-weight: 800;
+    color: #fff; line-height: 1.25;
+}
+.cbte-club-datos {
+    font-size: 11.5px;
+    color: rgba(255,255,255,.78);
+    margin-top: 4px;
+}
+
+/* ── Sello circular superpuesto ───────────────────────────── */
+.cbte-check-wrap {
+    text-align: center;
+    margin-top: -28px;
+}
+.cbte-check-circle {
+    display: inline-block;
+    width: 54px;
+    height: 54px;
+    line-height: 54px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(13,71,161,.15);
+    color: #2e7d32;
+    font-size: 24px;
+    font-weight: 800;
+    text-align: center;
+}
+.cbte-estado-texto {
+    text-align: center;
+    color: #2e7d32;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 8px;
+}
+
+/* ── Cuerpo del comprobante ───────────────────────────────── */
+.cbte-body { padding: 20px 28px 6px; }
+
+/* Fila N° comprobante / Emitido el */
+.cbte-meta-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+.cbte-meta-col { width: 50%; vertical-align: top; padding: 0; }
+.cbte-meta-left { text-align: left; }
+.cbte-meta-right { text-align: right; }
+.cbte-meta-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 3px;
+}
+.cbte-meta-valor {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a2733;
+}
+
+.cbte-section-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #1565c0;
+    margin: 20px 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid #e3f2fd;
+}
+
+/* ── Tablas de datos: una fila por dato, con línea punteada ── */
+.cbte-datos-table { width: 100%; border-collapse: collapse; }
+.cbte-datos-table td {
+    padding: 8px 0;
+    font-size: 13.5px;
+    vertical-align: top;
+    border-bottom: 1px dashed #e6ebf2;
+}
+.cbte-datos-table tr:last-child td { border-bottom: none; }
+.cbte-label {
+    text-align: left;
+    color: #64748b;
+    font-weight: 500;
+}
+.cbte-valor {
+    text-align: right;
+    color: #1a2733;
+    font-weight: 700;
+}
+
+/* ── Caja de importe destacada ────────────────────────────── */
+.cbte-importe-box {
+    margin: 0 0 6px;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+    background-color: #e3f2fd;
+    border: 1px solid #c5ddf7;
+    border-radius: 12px;
+    display: block;
+    text-align: center;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.cbte-importe-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #1565c0;
+    margin-bottom: 6px;
+}
+.cbte-importe-valor {
+    display: block;
+    font-size: 32px;
+    font-weight: 800;
+    color: #0d47a1;
+    line-height: 1;
+    letter-spacing: -0.5px;
+}
+.cbte-importe-sub {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.cbte-divider { border: none; border-top: 1.5px solid #e3f2fd; margin: 18px 0; }
+
+/* ── Footer del comprobante ───────────────────────────────── */
+.cbte-footer {
+    font-size: 10.5px;
+    color: #94a3b8;
+    text-align: center;
+    line-height: 1.7;
+    padding: 16px 28px 22px;
+    margin-top: 14px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+/* ── PDF: estilos adaptados para Dompdf ──────────────────── */
+.cbte-pdf .cbte-card { border-radius: 6px; box-shadow: none; }
+.cbte-pdf .cbte-top-band { padding: 20px 20px 34px; }
+.cbte-pdf .cbte-body { padding: 16px 22px 4px; }
+.cbte-pdf .cbte-footer { padding: 12px 22px 18px; }
+.cbte-pdf .cbte-importe-box { padding: 14px 18px; }
+.cbte-pdf .cbte-importe-valor { font-size: 26px; }
+
+/* ── Acciones (solo pantalla) ─────────────────────────────── */
+.cbte-actions {
+    max-width: 460px;
+    margin: 0 auto 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.cbte-page-bg {
+    background: #f0f4fa;
+    min-height: 100vh;
+    padding: 22px 14px 44px;
+}
+
+/* ── Print ────────────────────────────────────────────────── */
+@media print {
+    .cbte-actions, .no-print { display: none !important; }
+    .cbte-page-bg { background: #fff; padding: 0; }
+    .cbte-card { border: none; box-shadow: none; }
+    .cbte-top-band { background: #0d47a1 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .cbte-wrap { max-width: 100%; }
+    .cbte-actions { flex-direction: column; }
+    .cbte-actions .btn { width: 100%; }
+    html, body { overflow-x: hidden; }
+    .cbte-body { padding: 18px 18px 4px; }
+    .cbte-importe-valor { font-size: 28px; }
+}
