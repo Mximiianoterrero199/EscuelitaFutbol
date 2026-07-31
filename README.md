@@ -1,4 +1,4 @@
-# 🏟️ EFI — Sistema de Gestión para Escuelas de Fútbol
+#  EFI — Sistema de Gestión para Escuelas de Fútbol
 
 **EFI** es una aplicación web de administración integral diseñada a medida para escuelas de fútbol y academias deportivas. Permite gestionar alumnos, tutores, categorías, pagos mensuales, comprobantes digitales y reportes — todo desde un panel seguro, moderno y totalmente responsive.
 
@@ -6,7 +6,7 @@
 
 ---
 
-## 📋 Tabla de contenidos
+##  Tabla de contenidos
 
 - [¿Qué problema resuelve?](#-qué-problema-resuelve)
 - [Funcionalidades por módulo](#-funcionalidades-por-módulo)
@@ -18,7 +18,7 @@
 
 ---
 
-## ❓ ¿Qué problema resuelve?
+##  ¿Qué problema resuelve?
 
 Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistencias y datos de alumnos en papel, planillas de Excel o grupos de WhatsApp. Esto genera:
 
@@ -31,9 +31,9 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-## 🗂️ Funcionalidades por módulo
+##  Funcionalidades por módulo
 
-### 🏠 Dashboard
+###  Dashboard
 - Tarjetas de estadísticas en tiempo real: jugadores activos, tutores, categorías y deudores.
 - Recaudación del mes actual y del año completo.
 - Gráfico de barras de ingresos por mes (Chart.js).
@@ -45,7 +45,7 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-### ⚽ Jugadores (`/jugadores`)
+###  Jugadores (`/jugadores`)
 | Archivo | Función |
 |---|---|
 | `index.php` | Listado con tabla en desktop / tarjetas en mobile. Filtros por categoría y búsqueda. |
@@ -56,7 +56,7 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-### 👥 Tutores (`/tutores`)
+###  Tutores (`/tutores`)
 | Archivo | Función |
 |---|---|
 | `index.php` | Lista de tutores con tabla en desktop / tarjetas en mobile. Muestra nombre, DNI, teléfono y jugadores asociados. |
@@ -66,7 +66,7 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-### 🏷️ Categorías (`/categorias`)
+###  Categorías (`/categorias`)
 | Archivo | Función |
 |---|---|
 | `index.php` | Listado de categorías activas/inactivas con tabla en desktop y tarjetas en mobile. |
@@ -76,7 +76,7 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-### 💰 Control de Pagos (`/pagos/index.php`)
+###  Control de Pagos (`/pagos/index.php`)
 - Filtro por **mes, año y categoría** con búsqueda por nombre/apellido/DNI.
 - Vista de todos los jugadores activos con su estado de pago del período seleccionado.
 - **Modal de registro de pago** por jugador: monto, medio de pago (Efectivo/Transferencia/Tarjeta/Mercado Pago/Otro), fecha, observaciones y estado (Pagado/Debe).
@@ -91,7 +91,7 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-### 📄 Comprobantes (`/pagos`)
+###  Comprobantes (`/pagos`)
 | Archivo | Función |
 |---|---|
 | `comprobante.php` | Vista web del comprobante. Acceso por ID (interno) o código público (compartible sin login). |
@@ -109,7 +109,7 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-### 📊 Historial de Pagos (`/pagos/historial.php`)
+### Historial de Pagos (`/pagos/historial.php`)
 - Historial completo de pagos y comprobantes del año, filtrable por mes, estado, categoría y nombre.
 - Totales de registros pagados, pendientes y monto recaudado.
 - Tabla de comprobantes emitidos con acceso rápido a cada comprobante y PDF.
@@ -119,7 +119,7 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-### 📈 Reportes (`/reportes`)
+###  Reportes (`/reportes`)
 | Archivo | Función |
 |---|---|
 | `pdf.php` | Reporte completo en PDF: jugadores activos, deudores del año, recaudación por mes. Compatible con Dompdf. |
@@ -127,7 +127,7 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-### 👤 Usuarios (`/usuarios`)
+###  Usuarios (`/usuarios`)
 | Archivo | Función |
 |---|---|
 | `index.php` | Listado de usuarios del sistema. Tabla en desktop, tarjetas en mobile con avatar autogenerado. |
@@ -137,26 +137,26 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-### ⚙️ Configuración (`/configuracion/index.php`)
+###  Configuración (`/configuracion/index.php`)
 - Nombre de la institución, dirección, teléfono, email.
 - Logo del club (subida de imagen, usada en comprobantes PDF y encabezados).
 - **Valor de cuota mensual** (usado como monto por defecto en el modal de pagos).
 
 ---
 
-### 🔒 Backup (`/backup`)
+###  Backup (`/backup`)
 - Generación de respaldo completo de la base de datos MySQL en formato `.sql` con un clic.
 
 ---
 
-### 🔄 Actualización en tiempo real (`/includes/stats_json.php`)
+###  Actualización en tiempo real (`/includes/stats_json.php`)
 - Endpoint JSON liviano que responde con estadísticas actualizadas y cierra la conexión.
 - Usado por `dashboard.php` y `pagos/index.php` con `setInterval` + `fetch()` cada 60 segundos.
 - **No usa WebSockets ni SSE** (incompatibles con hosting compartido por el límite de queries/hora). El polling cada 60 s es suficiente para este caso de uso y es totalmente compatible con cualquier hosting.
 
 ---
 
-## 🛠️ Tecnologías utilizadas
+## Tecnologías utilizadas
 
 ### Backend
 
@@ -191,7 +191,7 @@ Las escuelas de fútbol pequeñas y medianas suelen manejar sus cobros, asistenc
 
 ---
 
-## 🗃️ Estructura del proyecto
+##  Estructura del proyecto
 
 ```
 ultima/
@@ -252,7 +252,7 @@ ultima/
 
 ---
 
-## 🎨 Patrones de diseño
+##  Patrones de diseño
 
 ### 1. Módulo independiente por entidad (MVC simplificado)
 Cada entidad (jugadores, pagos, tutores, etc.) tiene su propio directorio con archivos separados para listar (`index`), crear (`agregar`), editar (`editar`) y eliminar (`eliminar`). La lógica de negocio se maneja en el mismo archivo PHP antes de renderizar el HTML (patrón Page Controller).
@@ -279,7 +279,7 @@ En lugar de WebSockets (requieren proceso de servidor separado) o SSE (genera co
 
 ---
 
-## 🔐 Seguridad
+##  Seguridad
 
 | Medida | Implementación |
 |---|---|
@@ -293,7 +293,7 @@ En lugar de WebSockets (requieren proceso de servidor separado) o SSE (genera co
 
 ---
 
-## 🚀 Instalación
+##  Instalación
 
 ### Requisitos
 - PHP 8.0+
