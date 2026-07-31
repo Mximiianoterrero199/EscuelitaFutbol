@@ -279,7 +279,7 @@ En lugar de WebSockets (requieren proceso de servidor separado) o SSE (genera co
 
 ---
 
-##  Seguridad
+##  Seguridadd
 
 | Medida | Implementación |
 |---|---|
